@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>다(多)가치 마을 설계단</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-panel">
+        <div>
+          <p class="eyebrow">5단계 프로젝트 미션 허브</p>
+          <h1>🌍 다(多)가치 마을 설계단 본부</h1>
+          <p class="subtitle">
+            오늘의 임무를 확인하고 배지와 칭호를 모아 다(多)가치 마을을 완성하세요!
+          </p>
+        </div>
+        <div class="team-card">
+          <span class="team-label">모둠</span>
+          <strong id="teamNameDisplay">아직 정하지 않음</strong>
+        </div>
+      </header>
+
+      <main>
+        <section class="dashboard-grid" aria-label="진행 현황">
+          <article class="status-card progress-card">
+            <div class="card-heading">
+              <span class="icon-bubble">📊</span>
+              <h2>모험 진행률</h2>
+            </div>
+            <div class="progress-number"><span id="progressPercent">0</span>%</div>
+            <div class="progress-track" aria-label="진행률">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="currentLessonText" class="quiet-text">새로운 임무가 열렸습니다!
+1단계에 도전해 보세요.</p>
+          </article>
+
+          <article class="status-card">
+            <div class="card-heading">
+              <span class="icon-bubble">🏅</span>
+              <h2>배지 보관함</h2>
+            </div>
+            <div id="badgeList" class="token-list"></div>
+          </article>
+
+          <article class="status-card">
+            <div class="card-heading">
+              <span class="icon-bubble">🎖️</span>
+              <h2>칭호 보관함</h2>
+            </div>
+            <div id="titleList" class="token-list"></div>
+          </article>
+        </section>
+
+        <section id="homeView" class="view active" aria-label="차시 카드">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">🗺️ 임무 지도</p>
+              <h2>임무 선택</h2>
+            </div>
+            <div class="button-row">
+              <button id="saveButton" class="secondary-button" type="button">💾 저장하기</button>
+              <button id="resetButton" class="ghost-button" type="button">🔄 처음부터</button>
+            </div>
+          </div>
+          <div id="lessonCards" class="lesson-grid"></div>
+          <div id="lookBackPanel" class="lookback-panel" hidden></div>
+        </section>
+
+        <section id="lessonView" class="view" aria-label="1차시 미션">
+          <div class="mission-topbar">
+            <div class="mission-topbar-actions">
+              <button id="backHomeButton" class="secondary-button" type="button">← 진행판으로</button>
+              <button id="restartLessonButton" class="ghost-button" type="button">↻ 이 단계 다시 시작</button>
+            </div>
+            <span class="mission-pill">1차시</span>
+          </div>
+          <div class="mission-layout">
+            <aside class="mission-steps" aria-label="1차시 단계">
+              <h2>🏅 설계단 입단 시험</h2>
+              <ol id="stepList"></ol>
+            </aside>
+            <article id="missionPanel" class="mission-panel"></article>
+          </div>
+        </section>
+
+        <section id="creditsView" class="view" aria-label="설계단 돌아보기">
+          <div id="creditsPanel" class="credits-panel"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
